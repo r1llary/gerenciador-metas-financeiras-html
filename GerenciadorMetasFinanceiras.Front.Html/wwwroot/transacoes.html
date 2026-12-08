@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <title>Transações - Gerenciador de Metas</title>
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+    <nav>
+        <a href="index.html">Início</a> |
+        <a href="usuarios.html">Usuários</a> |
+        <a href="metas.html">Metas</a> |
+        <a href="transacoes.html">Transações</a>
+    </nav>
+    <hr />
+
+    <h1>Transações</h1>
+
+    <p id="mensagem"></p>
+
+    <label for="metaId">Meta:</label>
+    <select id="metaId">
+        <option value="">-- Selecione uma meta --</option>
+    </select>
+
+    <div id="areaMeta" style="display: none;">
+        <p id="resumoMeta"></p>
+
+        <h2>Registrar transação</h2>
+        <form id="formulario">
+            <div>
+                <label for="tipo">Tipo</label><br />
+                <select id="tipo">
+                    <option value="0">Depósito</option>
+                    <option value="1">Retirada</option>
+                </select>
+            </div>
+            <div>
+                <label for="valor">Valor</label><br />
+                <input id="valor" type="number" step="0.01" />
+            </div>
+            <button type="submit">Registrar</button>
+        </form>
+
+        <h2>Histórico</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Tipo</th>
+                    <th>Valor</th>
+                    <th>Data</th>
+                </tr>
+            </thead>
+            <tbody id="tabelaTransacoes"></tbody>
+        </table>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>const campoMeta = document.getElementById("metaId");
+        const areaMeta = document.getElementById("areaMeta");
+        const resumoMeta = document.getElementById("resumoMeta");
+        const formulario = document.getElementById("formulario");
+        const campoTipo = document.getElementById("tipo");
+        const campoValor = document.getElementById("valor");
+
+        async function carregarMetas() {
+            try {
+                const json = await chamarApi("metas");
+
+                for (const meta of json.dados) {
+                    const opcao = document.createElement("option");
+                    opcao.value = meta.id;
+                    opcao.textContent = meta.nome;
+                    campoMeta.appendChild(opcao);
+                }
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        }
+
+        async function carregarResumo(metaId) {
+            const json = await chamarApi(`metas/${metaId}`);
+            const meta = json.dados;
+
+            resumoMeta.textContent =
+                `Objetivo: ${formatarValor(meta.valorObjetivo)} | Economizado: ${formatarValor(meta.valorEconomizado)}`;
+        }
+
+        async function carregarTransacoes(metaId) {
+            const json = await chamarApi(`metas/${metaId}/transacoes`);
+            const tabela = document.getElementById("tabelaTransacoes");
+            tabela.innerHTML = "";
+
+            for (const transacao of json.dados) {
+                const linha = document.createElement("tr");
+
+                adicionarCelula(linha, transacao.id);
+                adicionarCelula(linha, transacao.tipo === 0 ? "Depósito" : "Retirada");
+                adicionarCelula(linha, formatarValor(transacao.valor));
+                adicionarCelula(linha, new Date(transacao.data + "Z").toLocaleString("pt-BR"));
+
+                tabela.appendChild(linha);
+            }
+        }
+
+        async function atualizarTela() {
+            const metaId = campoMeta.value;
+
+            if (metaId === "") {
+                areaMeta.style.display = "none";
+                return;
+            }
+
+            try {
+                await carregarResumo(metaId);
+                await carregarTransacoes(metaId);
+                areaMeta.style.display = "block";
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        }
+
+        formulario.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+
+            const dados = {
+                tipo: Number(campoTipo.value),
+                valor: Number(campoValor.value)
+            };
+
+            try {
+                await chamarApi(`metas/${campoMeta.value}/transacoes`, "POST", dados);
+                mostrarMensagem("Transação registrada com sucesso.", "green");
+                campoValor.value = "";
+                await atualizarTela();
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        });
+
+        campoMeta.addEventListener("change", () => {
+            mostrarMensagem("", "black");
+            atualizarTela();
+        });
+
+        carregarMetas();</script>
+</body>
+</html>

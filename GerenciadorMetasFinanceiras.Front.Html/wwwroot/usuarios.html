@@ -2,30 +2,144 @@
 <html lang="pt-br">
 <head>
     <meta charset="utf-8" />
-    <title>Usuários</title>
+    <title>Usuários - Gerenciador de Metas</title>
+    <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
+    <nav>
+        <a href="index.html">Início</a> |
+        <a href="usuarios.html">Usuários</a> |
+        <a href="metas.html">Metas</a> |
+        <a href="transacoes.html">Transações</a>
+    </nav>
+    <hr />
+
     <h1>Usuários</h1>
 
-    <ul id="lista"></ul>
+    <p id="mensagem"></p>
 
-    <script>const urlApi = "https://localhost:50705/api";
+    <h2 id="tituloFormulario">Novo usuário</h2>
+    <form id="formulario">
+        <input type="hidden" id="usuarioId" />
+        <div>
+            <label for="nome">Nome</label><br />
+            <input id="nome" />
+        </div>
+        <div>
+            <label for="email">E-mail</label><br />
+            <input id="email" />
+        </div>
+        <button type="submit">Salvar</button>
+        <button type="button" id="botaoCancelar" style="display: none;">Cancelar edição</button>
+    </form>
+
+    <h2>Lista</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Ativo</th>
+                <th>Data de criação</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="tabelaUsuarios"></tbody>
+    </table>
+
+    <script src="js/api.js"></script>
+    <script>
+        const formulario = document.getElementById("formulario");
+        const campoId = document.getElementById("usuarioId");
+        const campoNome = document.getElementById("nome");
+        const campoEmail = document.getElementById("email");
+        const titulo = document.getElementById("tituloFormulario");
+        const botaoCancelar = document.getElementById("botaoCancelar");
 
         async function carregarUsuarios() {
-            const resposta = await fetch(`${urlApi}/usuarios`);
-            const json = await resposta.json();
+            try {
+                const json = await chamarApi("usuarios");
+                const tabela = document.getElementById("tabelaUsuarios");
+                tabela.innerHTML = "";
 
-            console.log(json);
+                for (const usuario of json.dados) {
+                    const linha = document.createElement("tr");
 
-            const lista = document.getElementById("lista");
+                    adicionarCelula(linha, usuario.id);
+                    adicionarCelula(linha, usuario.nome);
+                    adicionarCelula(linha, usuario.email);
+                    adicionarCelula(linha, usuario.ativo ? "Sim" : "Não");
+                    adicionarCelula(linha, new Date(usuario.dataCriacao).toLocaleString("pt-BR"));
 
-            for (const usuario of json.dados) {
-                const item = document.createElement("li");
-                item.textContent = `${usuario.id} - ${usuario.nome} (${usuario.email})`;
-                lista.appendChild(item);
+                    const acoes = adicionarCelula(linha, "");
+                    acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(usuario)));
+                    acoes.appendChild(criarBotao("Excluir", () => excluirUsuario(usuario.id)));
+
+                    tabela.appendChild(linha);
+                }
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
             }
         }
 
-        carregarUsuarios();</script>
+        function iniciarEdicao(usuario) {
+            campoId.value = usuario.id;
+            campoNome.value = usuario.nome;
+            campoEmail.value = usuario.email;
+            titulo.textContent = "Editar usuário";
+            botaoCancelar.style.display = "inline";
+        }
+
+        function limparFormulario() {
+            campoId.value = "";
+            campoNome.value = "";
+            campoEmail.value = "";
+            titulo.textContent = "Novo usuário";
+            botaoCancelar.style.display = "none";
+        }
+
+        async function excluirUsuario(id) {
+            if (!confirm("Deseja excluir este usuário?")) {
+                return;
+            }
+
+            try {
+                await chamarApi(`usuarios/${id}`, "DELETE");
+                mostrarMensagem("Usuário excluído com sucesso.", "green");
+                await carregarUsuarios();
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        }
+
+        formulario.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+
+            const dados = {
+                nome: campoNome.value,
+                email: campoEmail.value
+            };
+
+            try {
+                if (campoId.value) {
+                    await chamarApi(`usuarios/${campoId.value}`, "PUT", dados);
+                    mostrarMensagem("Usuário atualizado com sucesso.", "green");
+                } else {
+                    await chamarApi("usuarios", "POST", dados);
+                    mostrarMensagem("Usuário cadastrado com sucesso.", "green");
+                }
+
+                limparFormulario();
+                await carregarUsuarios();
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        });
+
+        botaoCancelar.addEventListener("click", limparFormulario);
+
+        carregarUsuarios();
+    </script>
 </body>
 </html>

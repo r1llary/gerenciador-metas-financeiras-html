@@ -1,0 +1,65 @@
+﻿const urlApi = "https://localhost:50705/api";
+
+async function chamarApi(caminho, metodo = "GET", corpo = null) {
+    const opcoes = {
+        method: metodo,
+        headers: { "Content-Type": "application/json" }
+    };
+
+    if (corpo !== null) {
+        opcoes.body = JSON.stringify(corpo);
+    }
+
+    const resposta = await fetch(`${urlApi}/${caminho}`, opcoes);
+    const texto = await resposta.text();
+
+    let json = null;
+    try {
+        json = texto ? JSON.parse(texto) : null;
+    } catch {
+        json = null;
+    }
+
+    if (!resposta.ok) {
+        throw new Error(lerMensagemErro(json));
+    }
+
+    return json;
+}
+
+function lerMensagemErro(json) {
+    if (json && json.message) {
+        return json.message;
+    }
+
+    if (json && json.errors) {
+        return Object.values(json.errors).flat().join(" ");
+    }
+
+    return "Ocorreu um erro ao chamar a API.";
+}
+
+function mostrarMensagem(texto, cor) {
+    const elemento = document.getElementById("mensagem");
+    elemento.textContent = texto;
+    elemento.style.color = cor;
+}
+
+function adicionarCelula(linha, texto) {
+    const celula = document.createElement("td");
+    celula.textContent = texto;
+    linha.appendChild(celula);
+    return celula;
+}
+
+function criarBotao(texto, acao) {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.textContent = texto;
+    botao.addEventListener("click", acao);
+    return botao;
+}
+
+function formatarValor(valor) {
+    return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}

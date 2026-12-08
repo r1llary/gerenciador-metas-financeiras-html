@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <title>Metas - Gerenciador de Metas</title>
+    <link rel="stylesheet" href="css/site.css" />
+</head>
+<body>
+    <nav>
+        <a href="index.html">Início</a> |
+        <a href="usuarios.html">Usuários</a> |
+        <a href="metas.html">Metas</a> |
+        <a href="transacoes.html">Transações</a>
+    </nav>
+    <hr />
+
+    <h1>Metas financeiras</h1>
+
+    <p id="mensagem"></p>
+
+    <h2 id="tituloFormulario">Nova meta</h2>
+    <form id="formulario">
+        <input type="hidden" id="metaId" />
+        <div id="grupoUsuario">
+            <label for="usuarioId">Usuário</label><br />
+            <select id="usuarioId">
+                <option value="">-- Selecione --</option>
+            </select>
+        </div>
+        <div>
+            <label for="nome">Nome</label><br />
+            <input id="nome" />
+        </div>
+        <div>
+            <label for="valorObjetivo">Valor objetivo</label><br />
+            <input id="valorObjetivo" type="number" step="0.01" />
+        </div>
+        <button type="submit">Salvar</button>
+        <button type="button" id="botaoCancelar" style="display: none;">Cancelar edição</button>
+    </form>
+
+    <div id="areaParcial" style="display: none;">
+        <h2>Editar parcialmente a meta <span id="parcialNomeAtual"></span></h2>
+        <p>Preencha <strong>somente</strong> o que deseja alterar.</p>
+        <form id="formularioParcial">
+            <input type="hidden" id="parcialId" />
+            <div>
+                <label for="parcialNome">Nome</label><br />
+                <input id="parcialNome" />
+            </div>
+            <div>
+                <label for="parcialValor">Valor objetivo</label><br />
+                <input id="parcialValor" type="number" step="0.01" />
+            </div>
+            <button type="submit">Salvar alteração parcial</button>
+            <button type="button" id="botaoCancelarParcial">Cancelar</button>
+        </form>
+    </div>
+
+    <h2>Lista</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nome</th>
+                <th>Valor objetivo</th>
+                <th>Valor economizado</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="tabelaMetas"></tbody>
+    </table>
+
+    <script src="js/api.js"></script>
+    <script>
+        const formulario = document.getElementById("formulario");
+        const campoId = document.getElementById("metaId");
+        const campoUsuario = document.getElementById("usuarioId");
+        const campoNome = document.getElementById("nome");
+        const campoValor = document.getElementById("valorObjetivo");
+        const grupoUsuario = document.getElementById("grupoUsuario");
+        const titulo = document.getElementById("tituloFormulario");
+        const botaoCancelar = document.getElementById("botaoCancelar");
+
+        const areaParcial = document.getElementById("areaParcial");
+        const formularioParcial = document.getElementById("formularioParcial");
+        const parcialId = document.getElementById("parcialId");
+        const parcialNome = document.getElementById("parcialNome");
+        const parcialValor = document.getElementById("parcialValor");
+        const parcialNomeAtual = document.getElementById("parcialNomeAtual");
+
+        async function carregarUsuarios() {
+            try {
+                const json = await chamarApi("usuarios");
+
+                for (const usuario of json.dados) {
+                    const opcao = document.createElement("option");
+                    opcao.value = usuario.id;
+                    opcao.textContent = usuario.nome;
+                    campoUsuario.appendChild(opcao);
+                }
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        }
+
+        async function carregarMetas() {
+            try {
+                const json = await chamarApi("metas");
+                const tabela = document.getElementById("tabelaMetas");
+                tabela.innerHTML = "";
+
+                for (const meta of json.dados) {
+                    const linha = document.createElement("tr");
+
+                    adicionarCelula(linha, meta.id);
+                    adicionarCelula(linha, meta.nome);
+                    adicionarCelula(linha, formatarValor(meta.valorObjetivo));
+                    adicionarCelula(linha, formatarValor(meta.valorEconomizado));
+
+                    const acoes = adicionarCelula(linha, "");
+                    acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(meta)));
+                    acoes.appendChild(criarBotao("Editar parcial", () => iniciarEdicaoParcial(meta)));
+                    acoes.appendChild(criarBotao("Excluir", () => excluirMeta(meta.id)));
+
+                    tabela.appendChild(linha);
+                }
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        }
+
+        function iniciarEdicao(meta) {
+            fecharParcial();
+            campoId.value = meta.id;
+            campoNome.value = meta.nome;
+            campoValor.value = meta.valorObjetivo;
+            grupoUsuario.style.display = "none";
+            titulo.textContent = "Editar meta";
+            botaoCancelar.style.display = "inline";
+        }
+
+        function limparFormulario() {
+            campoId.value = "";
+            campoUsuario.value = "";
+            campoNome.value = "";
+            campoValor.value = "";
+            grupoUsuario.style.display = "block";
+            titulo.textContent = "Nova meta";
+            botaoCancelar.style.display = "none";
+        }
+
+        function iniciarEdicaoParcial(meta) {
+            limparFormulario();
+            parcialId.value = meta.id;
+            parcialNome.value = "";
+            parcialValor.value = "";
+            parcialNomeAtual.textContent = `"${meta.nome}"`;
+            areaParcial.style.display = "block";
+        }
+
+        function fecharParcial() {
+            parcialId.value = "";
+            areaParcial.style.display = "none";
+        }
+
+        async function excluirMeta(id) {
+            if (!confirm("Deseja excluir esta meta?")) {
+                return;
+            }
+
+            try {
+                await chamarApi(`metas/${id}`, "DELETE");
+                mostrarMensagem("Meta excluída com sucesso.", "green");
+                await carregarMetas();
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        }
+
+        formulario.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+
+            try {
+                if (campoId.value) {
+                    const dados = {
+                        nome: campoNome.value,
+                        valorObjetivo: Number(campoValor.value)
+                    };
+
+                    await chamarApi(`metas/${campoId.value}`, "PUT", dados);
+                    mostrarMensagem("Meta atualizada com sucesso.", "green");
+                } else {
+                    const dados = {
+                        nome: campoNome.value,
+                        valorObjetivo: Number(campoValor.value),
+                        usuarioId: Number(campoUsuario.value)
+                    };
+
+                    await chamarApi("metas", "POST", dados);
+                    mostrarMensagem("Meta cadastrada com sucesso.", "green");
+                }
+
+                limparFormulario();
+                await carregarMetas();
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        });
+
+        formularioParcial.addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+
+            const dados = {};
+
+            if (parcialNome.value.trim() !== "") {
+                dados.nome = parcialNome.value;
+            }
+
+            if (parcialValor.value !== "") {
+                dados.valorObjetivo = Number(parcialValor.value);
+            }
+
+            try {
+                await chamarApi(`metas/${parcialId.value}`, "PATCH", dados);
+                mostrarMensagem("Meta atualizada parcialmente com sucesso.", "green");
+                fecharParcial();
+                await carregarMetas();
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        });
+
+        botaoCancelar.addEventListener("click", limparFormulario);
+        document.getElementById("botaoCancelarParcial").addEventListener("click", fecharParcial);
+
+        carregarUsuarios();
+        carregarMetas();
+    </script>
+</body>
+</html>
