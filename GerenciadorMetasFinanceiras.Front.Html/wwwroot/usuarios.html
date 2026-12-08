@@ -70,7 +70,7 @@
                     adicionarCelula(linha, usuario.nome);
                     adicionarCelula(linha, usuario.email);
                     adicionarCelula(linha, usuario.ativo ? "Sim" : "Não");
-                    adicionarCelula(linha, new Date(usuario.dataCriacao).toLocaleString("pt-BR"));
+                    adicionarCelula(linha, formatarData(usuario.dataCriacao));
 
                     const acoes = adicionarCelula(linha, "");
                     acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(usuario)));

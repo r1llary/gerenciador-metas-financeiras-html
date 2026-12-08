@@ -98,7 +98,7 @@
                 adicionarCelula(linha, transacao.id);
                 adicionarCelula(linha, transacao.tipo === 0 ? "Depósito" : "Retirada");
                 adicionarCelula(linha, formatarValor(transacao.valor));
-                adicionarCelula(linha, new Date(transacao.data + "Z").toLocaleString("pt-BR"));
+                adicionarCelula(linha, formatarData(transacao.data));
 
                 tabela.appendChild(linha);
             }

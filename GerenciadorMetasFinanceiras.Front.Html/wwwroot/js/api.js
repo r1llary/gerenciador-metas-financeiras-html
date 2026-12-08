@@ -63,3 +63,18 @@ function criarBotao(texto, acao) {
 function formatarValor(valor) {
     return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
+
+function formatarData(valor) {
+    if (!valor) {
+        return "";
+    }
+
+    const temFusoHorario = valor.endsWith("Z") || /[+-]\d{2}:\d{2}$/.test(valor);
+    const data = new Date(temFusoHorario ? valor : valor + "Z");
+
+    if (isNaN(data)) {
+        return valor;
+    }
+
+    return data.toLocaleString("pt-BR");
+}
