@@ -1,22 +1,93 @@
 ﻿body {
     font-family: Arial, sans-serif;
-    margin: 20px;
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 20px;
+    color: #333;
 }
 
+nav {
+    background-color: #f0f0f0;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+    nav a {
+        margin: 0 4px;
+        color: #1a5fa8;
+        text-decoration: none;
+    }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+hr {
+    border: none;
+    margin: 10px 0;
+}
+
+h2 {
+    font-size: 18px;
+    margin-top: 25px;
+}
+
+form div {
+    margin-bottom: 10px;
+}
+
+input, select {
+    padding: 5px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    min-width: 220px;
+}
+
+button {
+    padding: 5px 12px;
+    margin-right: 4px;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+    background-color: #f7f7f7;
+    cursor: pointer;
+}
+
+    button:hover {
+        background-color: #e6e6e6;
+    }
+
+    button[type="submit"] {
+        background-color: #1a5fa8;
+        border-color: #154c86;
+        color: #fff;
+    }
+
+.excluir {
+    background-color: #d9534f;
+    border-color: #b52b27;
+    color: #fff;
+}
+
+    .excluir:hover {
+        background-color: #c9302c;
+    }
+
 table {
+    width: 100%;
     border-collapse: collapse;
     margin-top: 10px;
 }
 
 th, td {
-    border: 1px solid #999;
-    padding: 4px 8px;
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+    text-align: left;
 }
 
-form div {
-    margin-bottom: 6px;
+th {
+    background-color: #f0f0f0;
 }
 
-button {
-    margin-right: 4px;
+tbody tr:nth-child(even) {
+    background-color: #fafafa;
 }
