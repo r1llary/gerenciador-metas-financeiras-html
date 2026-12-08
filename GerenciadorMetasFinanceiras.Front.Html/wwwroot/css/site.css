@@ -43,35 +43,6 @@ input, select {
     min-width: 220px;
 }
 
-button {
-    padding: 5px 12px;
-    margin-right: 4px;
-    border: 1px solid #aaa;
-    border-radius: 3px;
-    background-color: #f7f7f7;
-    cursor: pointer;
-}
-
-    button:hover {
-        background-color: #e6e6e6;
-    }
-
-    button[type="submit"] {
-        background-color: #1a5fa8;
-        border-color: #154c86;
-        color: #fff;
-    }
-
-.excluir {
-    background-color: #d9534f;
-    border-color: #b52b27;
-    color: #fff;
-}
-
-    .excluir:hover {
-        background-color: #c9302c;
-    }
-
 table {
     width: 100%;
     border-collapse: collapse;
@@ -90,4 +61,38 @@ th {
 
 tbody tr:nth-child(even) {
     background-color: #fafafa;
+}
+
+button {
+    padding: 5px 12px;
+    margin-right: 4px;
+    border: none;
+    border-radius: 3px;
+    color: #fff;
+    background-color: #6c757d;
+    cursor: pointer;
+}
+
+    button:hover {
+        opacity: 0.85;
+    }
+
+    button[type="submit"] {
+        background-color: #28a745;
+    }
+
+.editar {
+    background-color: #007bff;
+}
+
+.parcial {
+    background-color: #fd7e14;
+}
+
+.excluir {
+    background-color: #dc3545;
+}
+
+.cancelar {
+    background-color: #6c757d;
 }

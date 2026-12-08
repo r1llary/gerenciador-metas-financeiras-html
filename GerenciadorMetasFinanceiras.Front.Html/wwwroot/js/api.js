@@ -52,10 +52,11 @@ function adicionarCelula(linha, texto) {
     return celula;
 }
 
-function criarBotao(texto, acao) {
+function criarBotao(texto, acao, classe = "") {
     const botao = document.createElement("button");
     botao.type = "button";
     botao.textContent = texto;
+    botao.className = classe;
     botao.addEventListener("click", acao);
     return botao;
 }

@@ -30,7 +30,7 @@
             <input id="email" />
         </div>
         <button type="submit">Salvar</button>
-        <button type="button" id="botaoCancelar" style="display: none;">Cancelar edição</button>
+        <button type="button" id="botaoCancelar" class="cancelar" style="display: none;">Cancelar edição</button>+
     </form>
 
     <h2>Lista</h2>
@@ -73,8 +73,8 @@
                     adicionarCelula(linha, formatarData(usuario.dataCriacao));
 
                     const acoes = adicionarCelula(linha, "");
-                    acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(usuario)));
-                    acoes.appendChild(criarBotao("Excluir", () => excluirUsuario(usuario.id)));
+                    acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(usuario), "editar"));
+                    acoes.appendChild(criarBotao("Excluir", () => excluirUsuario(usuario.id), "excluir"));
 
                     tabela.appendChild(linha);
                 }
