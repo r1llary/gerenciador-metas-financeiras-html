@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <title>Usuários</title>
+</head>
+<body>
+    <h1>Usuários</h1>
+
+    <ul id="lista"></ul>
+
+    <script>const urlApi = "https://localhost:50705/api";
+
+        async function carregarUsuarios() {
+            const resposta = await fetch(`${urlApi}/usuarios`);
+            const json = await resposta.json();
+
+            console.log(json);
+
+            const lista = document.getElementById("lista");
+
+            for (const usuario of json.dados) {
+                const item = document.createElement("li");
+                item.textContent = `${usuario.id} - ${usuario.nome} (${usuario.email})`;
+                lista.appendChild(item);
+            }
+        }
+
+        carregarUsuarios();</script>
+</body>
+</html>
