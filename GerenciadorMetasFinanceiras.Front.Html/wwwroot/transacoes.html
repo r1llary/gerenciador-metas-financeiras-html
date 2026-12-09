@@ -46,7 +46,6 @@
         <table>
             <thead>
                 <tr>
-                    <th>Id</th>
                     <th>Tipo</th>
                     <th>Valor</th>
                     <th>Data</th>
@@ -95,7 +94,6 @@
             for (const transacao of json.dados) {
                 const linha = document.createElement("tr");
 
-                adicionarCelula(linha, transacao.id);
                 adicionarCelula(linha, transacao.tipo === 0 ? "Depósito" : "Retirada");
                 adicionarCelula(linha, formatarValor(transacao.valor));
                 adicionarCelula(linha, formatarData(transacao.data));

@@ -44,7 +44,6 @@
     <table>
         <thead>
             <tr>
-                <th>Id</th>
                 <th>Nome</th>
                 <th>E-mail</th>
                 <th>Ativo</th>
@@ -78,7 +77,6 @@
                 for (const usuario of json.dados) {
                     const linha = document.createElement("tr");
 
-                    adicionarCelula(linha, usuario.id);
                     adicionarCelula(linha, usuario.nome);
                     adicionarCelula(linha, usuario.email);
                     adicionarCelula(linha, usuario.ativo ? "Sim" : "Não");

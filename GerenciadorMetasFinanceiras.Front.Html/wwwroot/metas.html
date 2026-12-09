@@ -61,7 +61,7 @@
     <table>
         <thead>
             <tr>
-                <th>Id</th>
+                
                 <th>Nome</th>
                 <th>Valor objetivo</th>
                 <th>Valor economizado</th>
@@ -112,8 +112,7 @@
 
                 for (const meta of json.dados) {
                     const linha = document.createElement("tr");
-
-                    adicionarCelula(linha, meta.id);
+                            
                     adicionarCelula(linha, meta.nome);
                     adicionarCelula(linha, formatarValor(meta.valorObjetivo));
                     adicionarCelula(linha, formatarValor(meta.valorEconomizado));
