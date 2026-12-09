@@ -113,6 +113,23 @@
             }
         }
 
+        function validarUsuario(dados) {
+            if (dados.nome.trim() === "") {
+                return("O nome do usuário é obrigatório.");
+            }
+            if (dados.email.trim() === "") {
+                return("O e-mail do usuário é obrigatório.");
+            }
+            if (dados.email.includes(" ")) {
+                return ("O e-mail não pode conter espaços.");
+            }
+            if (!/^[^@]+@[^@]+\.[^@]+$/.test(dados.email)) {
+                return "O e-mail informado é inválido.";
+            }
+
+            return "";
+        }
+
         formulario.addEventListener("submit", async (evento) => {
             evento.preventDefault();
 
@@ -120,6 +137,13 @@
                 nome: campoNome.value,
                 email: campoEmail.value
             };
+
+            const erroValidacao = validarUsuario(dados);
+
+            if (erroValidacao !== "") {
+                mostrarMensagem(erroValidacao, "red");
+                return;
+            }
 
             try {
                 if (campoId.value) {
