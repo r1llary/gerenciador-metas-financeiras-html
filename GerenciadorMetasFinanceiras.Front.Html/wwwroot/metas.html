@@ -178,8 +178,28 @@
             }
         }
 
+        function validarMeta(nome, valor, usuarioId, ehCadastro) {
+            if (nome.trim() === "") {
+                return "A meta precisa ter um nome e não pode conter espaços.";
+            }
+            if (isNaN(valor) || (valor) <= 0) {
+                return "O valor da meta deve ser maior que zero.";
+            }
+            if (ehCadastro && usuarioId === "") {
+                return "A meta deve estar vinculada a um usuário válido.";
+            }
+            return "";
+        }
+
         formulario.addEventListener("submit", async (evento) => {
             evento.preventDefault();
+
+            const erroValidacao = validarMeta(campoNome.value, Number(campoValor.value), campoUsuario.value, campoId.value === "");
+
+            if (erroValidacao !== "") {
+                mostrarMensagem(erroValidacao, "red");
+                return;
+            }
 
             try {
                 if (campoId.value) {
@@ -220,7 +240,11 @@
             if (parcialValor.value !== "") {
                 dados.valorObjetivo = Number(parcialValor.value);
             }
-
+            
+            if(dados.valorObjetivo !== undefined && dados.valorObjetivo <= 0) {
+                mostrarMensagem("O valor da meta deve ser maior que zero.", "red");
+                return;
+            }
             try {
                 await chamarApi(`metas/${parcialId.value}`, "PATCH", dados);
                 mostrarMensagem("Meta atualizada parcialmente com sucesso.", "green");
