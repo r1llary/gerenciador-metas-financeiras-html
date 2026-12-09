@@ -129,6 +129,11 @@
                 valor: Number(campoValor.value)
             };
 
+            if(isNaN(dados.valor) || dados.valor <= 0) {
+                mostrarMensagem("O valor da transação deve ser maior que zero.", "red");
+                return;
+            }
+
             try {
                 await chamarApi(`metas/${campoMeta.value}/transacoes`, "POST", dados);
                 mostrarMensagem("Transação registrada com sucesso.", "green");
