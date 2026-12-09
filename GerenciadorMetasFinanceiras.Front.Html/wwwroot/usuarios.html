@@ -33,6 +33,13 @@
         <button type="button" id="botaoCancelar" class="cancelar" style="display: none;">Cancelar edição</button>
     </form>
 
+    <h2>Pesquisar</h2>
+    <form id="formularioBusca">
+        <input id="campoBusca" placeholder="Nome ou e-mail" />
+        <button type="submit">Pesquisar</button>
+        <button type="button" id="botaoLimparBusca" class="cancelar">Limpar</button>
+    </form>
+
     <h2>Lista</h2>
     <table>
         <thead>
@@ -56,12 +63,17 @@
         const campoEmail = document.getElementById("email");
         const titulo = document.getElementById("tituloFormulario");
         const botaoCancelar = document.getElementById("botaoCancelar");
+        const campoBusca = document.getElementById("campoBusca");
 
         async function carregarUsuarios() {
             try {
-                const json = await chamarApi("usuarios");
+                const busca = campoBusca.value.trim();
+                const json = await chamarApi(`usuarios?busca=${encodeURIComponent(busca)}`);
                 const tabela = document.getElementById("tabelaUsuarios");
                 tabela.innerHTML = "";
+                if (json.dados.length === 0) {
+                    mostrarMensagem("Nenhum usuário encontrado.", "black");
+                }
 
                 for (const usuario of json.dados) {
                     const linha = document.createElement("tr");
@@ -162,6 +174,18 @@
         });
 
         botaoCancelar.addEventListener("click", limparFormulario);
+
+        document.getElementById("formularioBusca").addEventListener("submit", async (evento) => {
+            evento.preventDefault();
+            mostrarMensagem("", "black");
+            await carregarUsuarios();
+        });
+
+        document.getElementById("botaoLimparBusca").addEventListener("click", async () => {
+            campoBusca.value = "";
+            mostrarMensagem("", "black");
+            await carregarUsuarios();
+        });
 
         carregarUsuarios();
     </script>
