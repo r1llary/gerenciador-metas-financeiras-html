@@ -180,7 +180,7 @@
 
         function validarMeta(nome, valor, usuarioId, ehCadastro) {
             if (nome.trim() === "") {
-                return "A meta precisa ter um nome e não pode conter espaços.";
+                return "A meta precisa ter um nome e não pode conter apenas espaços.";
             }
             if (isNaN(valor) || (valor) <= 0) {
                 return "O valor da meta deve ser maior que zero.";
