@@ -18,10 +18,19 @@
 
     <p id="mensagem"></p>
 
-    <label for="metaId">Meta:</label>
-    <select id="metaId">
-        <option value="">-- Selecione uma meta --</option>
-    </select>
+    <div class="filtro">
+        <label for="usuarioId">Usuário:</label>
+        <select id="usuarioId">
+            <option value="">-- Selecione um usuário --</option>
+        </select>
+    </div>
+
+    <div class="filtro">
+        <label for="metaId">Meta:</label>
+        <select id="metaId" disabled>
+            <option value="">-- Selecione primeiro o usuário --</option>
+        </select>
+    </div>
 
     <div id="areaMeta" style="display: none;">
         <p id="resumoMeta"></p>
@@ -56,16 +65,47 @@
     </div>
 
     <script src="js/api.js"></script>
-    <script>const campoMeta = document.getElementById("metaId");
+    <script>
+        const campoUsuario = document.getElementById("usuarioId");
+        const campoMeta = document.getElementById("metaId");
         const areaMeta = document.getElementById("areaMeta");
         const resumoMeta = document.getElementById("resumoMeta");
         const formulario = document.getElementById("formulario");
         const campoTipo = document.getElementById("tipo");
         const campoValor = document.getElementById("valor");
 
-        async function carregarMetas() {
+        async function carregarUsuarios() {
             try {
-                const json = await chamarApi("metas");
+                const json = await chamarApi("usuarios");
+
+                for (const usuario of json.dados) {
+                    const opcao = document.createElement("option");
+                    opcao.value = usuario.id;
+                    opcao.textContent = usuario.nome;
+                    campoUsuario.appendChild(opcao);
+                }
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        }
+
+        async function carregarMetasDoUsuario(usuarioId) {
+            campoMeta.innerHTML = '<option value="">-- Selecione uma meta --</option>';
+            campoMeta.disabled = true;
+            areaMeta.style.display = "none";
+
+            if (usuarioId === "") {
+                campoMeta.innerHTML = '<option value="">-- Selecione primeiro o usuário --</option>';
+                return;
+            }
+
+            try {
+                const json = await chamarApi(`metas?usuarioId=${usuarioId}`);
+
+                if (json.dados.length === 0) {
+                    mostrarMensagem("Este usuário ainda não possui metas.", "black");
+                    return;
+                }
 
                 for (const meta of json.dados) {
                     const opcao = document.createElement("option");
@@ -73,6 +113,8 @@
                     opcao.textContent = meta.nome;
                     campoMeta.appendChild(opcao);
                 }
+
+                campoMeta.disabled = false;
             } catch (erro) {
                 mostrarMensagem(erro.message, "red");
             }
@@ -127,7 +169,7 @@
                 valor: Number(campoValor.value)
             };
 
-            if(isNaN(dados.valor) || dados.valor <= 0) {
+            if (isNaN(dados.valor) || dados.valor <= 0) {
                 mostrarMensagem("O valor da transação deve ser maior que zero.", "red");
                 return;
             }
@@ -142,11 +184,17 @@
             }
         });
 
+        campoUsuario.addEventListener("change", () => {
+            mostrarMensagem("", "black");
+            carregarMetasDoUsuario(campoUsuario.value);
+        });
+
         campoMeta.addEventListener("change", () => {
             mostrarMensagem("", "black");
             atualizarTela();
         });
 
-        carregarMetas();</script>
+        carregarUsuarios();
+    </script>
 </body>
 </html>

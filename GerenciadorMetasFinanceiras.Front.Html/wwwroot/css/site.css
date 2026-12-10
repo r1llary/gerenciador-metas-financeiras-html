@@ -96,3 +96,17 @@ button {
 .cancelar {
     background-color: #6c757d;
 }
+
+.filtro {
+    margin-bottom: 10px;
+}
+
+    .filtro label {
+        display: inline-block;
+        width: 70px;
+    }
+
+select:disabled {
+    background-color: #eee
+    cursor: not-allowed;
+}
