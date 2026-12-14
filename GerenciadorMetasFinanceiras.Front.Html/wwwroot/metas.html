@@ -29,11 +29,11 @@
         </div>
         <div>
             <label for="nome">Nome</label><br />
-            <input id="nome" placeholder="Ex.: Viagem de Férias"/>
+            <input id="nome" placeholder="Ex.: Viagem de Férias" />
         </div>
         <div>
             <label for="valorObjetivo">Valor objetivo</label><br />
-            <input id="valorObjetivo" type="number" step="0.01" placeholder="Ex.: 5000,00"/>
+            <input id="valorObjetivo" type="number" step="0.01" placeholder="Ex.: 5000,00" />
         </div>
         <button type="submit">Salvar</button>
         <button type="button" id="botaoCancelar" class="cancelar" style="display: none;">Cancelar edição</button>
@@ -43,14 +43,20 @@
     <table>
         <thead>
             <tr>
-                <th>Nome</th>
-                <th>Valor objetivo</th>
+                <th class="ordenavel" data-campo="nome">Nome <span class="seta"></span></th>
+                <th class="ordenavel" data-campo="valorobjetivo">Valor objetivo <span class="seta"></span></th>
                 <th>Valor economizado</th>
                 <th>Ações</th>
             </tr>
         </thead>
         <tbody id="tabelaMetas"></tbody>
     </table>
+
+    <div id="paginacao">
+        <button type="button" id="botaoAnterior">Anterior</button>
+        <span id="infoPagina"></span>
+        <button type="button" id="botaoProxima">Próxima</button>
+    </div>
 
     <script src="js/api.js"></script>
     <script>
@@ -62,6 +68,13 @@
         const grupoUsuario = document.getElementById("grupoUsuario");
         const titulo = document.getElementById("tituloFormulario");
         const botaoCancelar = document.getElementById("botaoCancelar");
+        const botaoAnterior = document.getElementById("botaoAnterior");
+        const botaoProxima = document.getElementById("botaoProxima");
+        const infoPagina = document.getElementById("infoPagina");
+
+        let paginaAtual = 1;
+        let ordenarPor = "nome";
+        let direcao = "asc";
 
         async function carregarUsuarios() {
             try {
@@ -80,7 +93,14 @@
 
         async function carregarMetas() {
             try {
-                const json = await chamarApi("metas");
+                const json = await chamarApi(`metas?pagina=${paginaAtual}&ordenarPor=${ordenarPor}&direcao=${direcao}`);
+
+                if (json.dados.length === 0 && paginaAtual > 1) {
+                    paginaAtual--;
+                    await carregarMetas();
+                    return;
+                }
+
                 const tabela = document.getElementById("tabelaMetas");
                 tabela.innerHTML = "";
 
@@ -97,9 +117,44 @@
 
                     tabela.appendChild(linha);
                 }
+
+                atualizarPaginacao(json.paginacao);
+                atualizarSetas();
             } catch (erro) {
                 mostrarMensagem(erro.message, "red");
             }
+        }
+
+        function atualizarPaginacao(paginacao) {
+            const totalPaginas = Math.max(paginacao.totalPaginas, 1);
+
+            infoPagina.textContent = `Página ${paginacao.pagina} de ${totalPaginas} (${paginacao.totalRegistros} metas)`;
+            botaoAnterior.disabled = paginacao.pagina <= 1;
+            botaoProxima.disabled = paginacao.pagina >= totalPaginas;
+        }
+
+        function atualizarSetas() {
+            for (const cabecalho of document.querySelectorAll(".ordenavel")) {
+                const seta = cabecalho.querySelector(".seta");
+
+                if (cabecalho.dataset.campo === ordenarPor) {
+                    seta.textContent = direcao === "asc" ? "▲" : "▼";
+                } else {
+                    seta.textContent = "";
+                }
+            }
+        }
+
+        function ordenar(campo) {
+            if (ordenarPor === campo) {
+                direcao = direcao === "asc" ? "desc" : "asc";
+            } else {
+                ordenarPor = campo;
+                direcao = "asc";
+            }
+
+            paginaAtual = 1;
+            carregarMetas();
         }
 
         function iniciarEdicao(meta) {
@@ -190,6 +245,20 @@
         });
 
         botaoCancelar.addEventListener("click", limparFormulario);
+
+        botaoAnterior.addEventListener("click", () => {
+            paginaAtual--;
+            carregarMetas();
+        });
+
+        botaoProxima.addEventListener("click", () => {
+            paginaAtual++;
+            carregarMetas();
+        });
+
+        for (const cabecalho of document.querySelectorAll(".ordenavel")) {
+            cabecalho.addEventListener("click", () => ordenar(cabecalho.dataset.campo));
+        }
 
         carregarUsuarios();
         carregarMetas();
