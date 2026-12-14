@@ -109,8 +109,9 @@ select:disabled {
 
 .ordenavel {
     cursor: pointer;
+    user-select: none;
 }
-user-select: none;
+
 
 #paginacao {
     margin-top: 10px;
