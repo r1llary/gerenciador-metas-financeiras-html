@@ -1,4 +1,8 @@
-﻿body {
+﻿html {
+    scrollbar-gutter: stable;
+}
+
+body {
     font-family: Arial, sans-serif;
     max-width: 900px;
     margin: 20px auto;
@@ -6,26 +10,39 @@
     color: #333;
 }
 
-nav {
-    background-color: #f0f0f0;
-    padding: 10px;
+#menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eef3f9;
+    border: 1px solid #d6e0ec;
+    padding: 10px 16px;
     border-radius: 4px;
+    margin-bottom: 20px;
 }
 
-    nav a {
-        margin: 0 4px;
-        color: #1a5fa8;
-        text-decoration: none;
+.titulo-sistema {
+    color: #1a5fa8;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#menu nav a {
+    margin-left: 12px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    color: #333;
+    text-decoration: none;
+}
+
+    #menu nav a:hover {
+        background-color: #dde7f3;
     }
 
-        nav a:hover {
-            text-decoration: underline;
+    #menu nav a.ativo {
+        background-color: #1a5fa8;
+        color: #fff;
         }
-
-hr {
-    border: none;
-    margin: 10px 0;
-}
 
 h2 {
     font-size: 18px;

@@ -6,13 +6,7 @@
     <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
-    <nav>
-        <a href="index.html">Início</a> |
-        <a href="usuarios.html">Usuários</a> |
-        <a href="metas.html">Metas</a> |
-        <a href="transacoes.html">Transações</a>
-    </nav>
-    <hr />
+    <header id="menu"></header>
 
     <h1>Usuários</h1>
 
@@ -23,11 +17,11 @@
         <input type="hidden" id="usuarioId" />
         <div>
             <label for="nome">Nome</label><br />
-            <input id="nome" placeholder="Ex.: Maria Silva"/>
+            <input id="nome" placeholder="Ex.: Maria Silva" />
         </div>
         <div>
             <label for="email">E-mail</label><br />
-            <input id="email" placeholder="Ex.: nome@exemplo.com"/>
+            <input id="email" placeholder="Ex.: nome@exemplo.com" />
         </div>
         <button type="submit">Salvar</button>
         <button type="button" id="botaoCancelar" class="cancelar" style="display: none;">Cancelar edição</button>
@@ -59,7 +53,7 @@
         <span id="infoPagina"></span>
         <button type="button" id="botaoProxima">Próxima</button>
     </div>
-
+    <script src="js/layout.js"></script>
     <script src="js/api.js"></script>
     <script>
         const formulario = document.getElementById("formulario");
