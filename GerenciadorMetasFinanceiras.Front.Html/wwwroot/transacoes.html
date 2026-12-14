@@ -39,7 +39,7 @@
                 </select>
             </div>
             <div>
-                <label for="valor">Valor</label><br />
+                <label for="valor">Valor <span class="obrigatorio">*</span></label><br />
                 <input id="valor" type="number" step="0.01" placeholder="Ex.: 100,00" />
             </div>
             <button type="submit">Registrar</button>
@@ -208,6 +208,13 @@
         formulario.addEventListener("submit", async (evento) => {
             evento.preventDefault();
 
+            limparCamposObrigatorios(formulario);
+
+            if (!validarCamposObrigatorios([campoValor])) {
+                mostrarMensagem("Preencha os campos obrigatórios.", "red");
+                return;
+            }
+
             const dados = {
                 tipo: Number(campoTipo.value),
                 valor: Number(campoValor.value)
@@ -230,6 +237,8 @@
                 mostrarMensagem(erro.message, "red");
             }
         });
+
+        formulario.addEventListener("input", (evento) => desmarcarCampo(evento.target));
 
         campoUsuario.addEventListener("change", () => {
             mostrarMensagem("", "black");

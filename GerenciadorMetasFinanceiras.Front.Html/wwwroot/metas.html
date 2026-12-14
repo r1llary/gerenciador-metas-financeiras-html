@@ -16,17 +16,17 @@
     <form id="formulario">
         <input type="hidden" id="metaId" />
         <div id="grupoUsuario">
-            <label for="usuarioId">Usuário</label><br />
+            <label for="usuarioId">Usuário <span class="obrigatorio">*</span></label><br />
             <select id="usuarioId">
                 <option value="">-- Selecione --</option>
             </select>
         </div>
         <div>
-            <label for="nome">Nome</label><br />
+            <label for="nome">Nome <span class="obrigatorio">*</span></label><br />
             <input id="nome" placeholder="Ex.: Viagem de Férias" />
         </div>
         <div>
-            <label for="valorObjetivo">Valor objetivo</label><br />
+            <label for="valorObjetivo">Valor objetivo <span class="obrigatorio">*</span></label><br />
             <input id="valorObjetivo" type="number" step="0.01" placeholder="Ex.: 5000,00" />
         </div>
         <button type="submit">Salvar</button>
@@ -169,6 +169,7 @@
             grupoUsuario.style.display = "block";
             titulo.textContent = "Nova meta";
             botaoCancelar.style.display = "none";
+            limparCamposObrigatorios(formulario);
         }
 
         async function excluirMeta(id) {
@@ -185,17 +186,9 @@
             }
         }
 
-        function validarMeta(nome, valor, usuarioId, ehCadastro) {
-            if (nome.trim() === "") {
-                return "A meta precisa ter um nome e não pode conter apenas espaços.";
-            }
-
+        function validarMeta(valor) {
             if (isNaN(valor) || valor <= 0) {
                 return "O valor da meta deve ser maior que zero.";
-            }
-
-            if (ehCadastro && usuarioId === "") {
-                return "A meta deve estar vinculada a um usuário válido.";
             }
 
             return "";
@@ -205,7 +198,18 @@
             evento.preventDefault();
 
             const ehCadastro = campoId.value === "";
-            const erroValidacao = validarMeta(campoNome.value, Number(campoValor.value), campoUsuario.value, ehCadastro);
+            const camposObrigatorios = ehCadastro
+                ? [campoUsuario, campoNome, campoValor]
+                : [campoNome, campoValor];
+
+            limparCamposObrigatorios(formulario);
+
+            if (!validarCamposObrigatorios(camposObrigatorios)) {
+                mostrarMensagem("Preencha os campos obrigatórios.", "red");
+                return;
+            }
+
+            const erroValidacao = validarMeta(Number(campoValor.value));
 
             if (erroValidacao !== "") {
                 mostrarMensagem(erroValidacao, "red");
@@ -240,6 +244,8 @@
         });
 
         botaoCancelar.addEventListener("click", limparFormulario);
+
+        formulario.addEventListener("input", (evento) => desmarcarCampo(evento.target));
 
         botaoAnterior.addEventListener("click", () => {
             paginaAtual--;

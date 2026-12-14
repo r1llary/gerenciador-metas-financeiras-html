@@ -79,3 +79,40 @@ function formatarData(valor) {
 
     return data.toLocaleString("pt-BR");
 }
+
+function marcarCampoObrigatorio(campo) {
+    campo.classList.add("campo-invalido");
+
+    const aviso = document.createElement("small");
+    aviso.className = "aviso-campo";
+    aviso.textContent = "Campo obrigatório.";
+    campo.after(aviso);
+}
+
+function desmarcarCampo(campo) {
+    campo.classList.remove("campo-invalido");
+
+    const proximo = campo.nextElementSibling;
+    if (proximo && proximo.classList.contains("aviso-campo")) {
+        proximo.remove();
+    }
+}
+
+function limparCamposObrigatorios(formulario) {
+    for (const campo of formulario.querySelectorAll(".campo-invalido")) {
+        desmarcarCampo(campo);
+    }
+}
+
+function validarCamposObrigatorios(campos) {
+    let todosPreenchidos = true;
+
+    for (const campo of campos) {
+        if (campo.value.trim() === "") {
+            marcarCampoObrigatorio(campo);
+            todosPreenchidos = false;
+        }
+    }
+
+    return todosPreenchidos;
+}

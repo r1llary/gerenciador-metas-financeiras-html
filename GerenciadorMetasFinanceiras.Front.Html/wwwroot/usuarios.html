@@ -16,11 +16,11 @@
     <form id="formulario">
         <input type="hidden" id="usuarioId" />
         <div>
-            <label for="nome">Nome</label><br />
+            <label for="nome">Nome <span class="obrigatorio">*</span></label><br />
             <input id="nome" placeholder="Ex.: Maria Silva" />
         </div>
         <div>
-            <label for="email">E-mail</label><br />
+            <label for="email">E-mail <span class="obrigatorio">*</span></label><br />
             <input id="email" placeholder="Ex.: nome@exemplo.com" />
         </div>
         <button type="submit">Salvar</button>
@@ -156,6 +156,7 @@
             campoEmail.value = "";
             titulo.textContent = "Novo usuário";
             botaoCancelar.style.display = "none";
+            limparCamposObrigatorios(formulario);
         }
 
         async function excluirUsuario(id) {
@@ -173,12 +174,6 @@
         }
 
         function validarUsuario(dados) {
-            if (dados.nome.trim() === "") {
-                return ("O nome do usuário é obrigatório.");
-            }
-            if (dados.email.trim() === "") {
-                return ("O e-mail do usuário é obrigatório.");
-            }
             if (dados.email.includes(" ")) {
                 return ("O e-mail não pode conter espaços.");
             }
@@ -196,6 +191,13 @@
                 nome: campoNome.value,
                 email: campoEmail.value
             };
+
+            limparCamposObrigatorios(formulario);
+
+            if (!validarCamposObrigatorios([campoNome, campoEmail])) {
+                mostrarMensagem("Preencha os campos obrigatórios.", "red");
+                return;
+            }
 
             const erroValidacao = validarUsuario(dados);
 
@@ -221,6 +223,8 @@
         });
 
         botaoCancelar.addEventListener("click", limparFormulario);
+
+        formulario.addEventListener("input", (evento) => desmarcarCampo(evento.target));
 
         document.getElementById("formularioBusca").addEventListener("submit", async (evento) => {
             evento.preventDefault();
