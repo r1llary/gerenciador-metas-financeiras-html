@@ -58,6 +58,7 @@
                     <th>Tipo</th>
                     <th>Valor</th>
                     <th>Data</th>
+                    <th>Saldo</th>
                 </tr>
             </thead>
             <tbody id="tabelaTransacoes"></tbody>
@@ -139,6 +140,7 @@
                 adicionarCelula(linha, transacao.tipo === 0 ? "Depósito" : "Retirada");
                 adicionarCelula(linha, formatarValor(transacao.valor));
                 adicionarCelula(linha, formatarData(transacao.data));
+                adicionarCelula(linha, formatarValor(transacao.saldoApos));
 
                 tabela.appendChild(linha);
             }
