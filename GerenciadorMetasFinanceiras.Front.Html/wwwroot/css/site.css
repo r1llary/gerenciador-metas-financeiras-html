@@ -103,6 +103,25 @@ button {
     }
 
 select:disabled {
-    background-color: #eee
+    background-color: #eee;
     cursor: not-allowed;
 }
+
+.ordenavel {
+    cursor: pointer;
+}
+user-select: none;
+
+#paginacao {
+    margin-top: 10px;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.seta{
+    display: inline-block;
+    width: 12px;
+    }
