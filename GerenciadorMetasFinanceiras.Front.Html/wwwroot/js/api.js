@@ -116,3 +116,30 @@ function validarCamposObrigatorios(campos) {
 
     return todosPreenchidos;
 }
+
+async function baixarArquivo(caminho, nomeArquivo) {
+    const resposta = await fetch(`${urlApi}/${caminho}`);
+
+    if (!resposta.ok) {
+        const textoErro = await resposta.text();
+        let json = null;
+
+        try {
+            json = texto ? JSON.parse(texto) : null;
+        } catch {
+            json = null;
+        }
+
+        throw new Error(lerMensagemErro(json));
+    }
+
+    const conteudo = await resposta.blob();
+    const endereco = URL.createObjectURL(conteudo);
+
+    const link = document.createElement("a");
+    link.href = endereco;
+    link.download = nomeArquivo;
+    link.click();
+
+    URL.revokeObjectURL(endereco);
+}

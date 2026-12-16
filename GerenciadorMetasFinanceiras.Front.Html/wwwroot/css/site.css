@@ -158,3 +158,8 @@ button:disabled {
 .obrigatorio {
     color: #dc3545;
 }
+
+.exportar {
+    background-color: #1d6f42;
+    margin-bottom: 10px;
+}
