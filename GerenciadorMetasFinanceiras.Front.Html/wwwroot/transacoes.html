@@ -270,7 +270,8 @@
         }
 
         botaoExportar.addEventListener("click", async () => {
-            await baixarArquivo(`metas/${campoMeta.value}/transacoes/exportar?ordenarPor=${ordenarPor}&direcao=${direcao}`, "transacoes.csv");
+            try { 
+                await baixarArquivo(`metas/${campoMeta.value}/transacoes/exportar?ordenarPor=${ordenarPor}&direcao=${direcao}`, "transacoes.csv");
         } catch (erro) {
             mostrarMensagem(erro.message, "red");
         }
