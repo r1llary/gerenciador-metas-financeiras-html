@@ -46,6 +46,7 @@
         </form>
 
         <h2>Histórico</h2>
+        <button type="button" id="botaoExportar" class="exportar">Baixar Excel</button>
         <table>
             <thead>
                 <tr>
@@ -77,6 +78,7 @@
         const botaoAnterior = document.getElementById("botaoAnterior");
         const botaoProxima = document.getElementById("botaoProxima");
         const infoPagina = document.getElementById("infoPagina");
+        const botaoExportar = document.getElementById("botaoExportar");
 
         let paginaAtual = 1;
         let ordenarPor = "data";
@@ -267,6 +269,12 @@
             cabecalho.addEventListener("click", () => ordenar(cabecalho.dataset.campo));
         }
 
+        botaoExportar.addEventListener("click", async () => {
+            await baixarArquivo(`metas/${campoMeta.value}/transacoes/exportar?ordenarPor=${ordenarPor}&direcao=${direcao}`, "transacoes.csv");
+        } catch (erro) {
+            mostrarMensagem(erro.message, "red");
+        }
+        });
         carregarUsuarios();
     </script>
 </body>
