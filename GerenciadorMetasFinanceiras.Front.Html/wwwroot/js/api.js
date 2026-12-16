@@ -121,7 +121,7 @@ async function baixarArquivo(caminho, nomeArquivo) {
     const resposta = await fetch(`${urlApi}/${caminho}`);
 
     if (!resposta.ok) {
-        const textoErro = await resposta.text();
+        const texto = await resposta.text();
         let json = null;
 
         try {

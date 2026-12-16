@@ -90,15 +90,7 @@
                     mostrarMensagem("Nenhum usuário encontrado.", "black");
                 }
 
-                botaoExportar.addEventListener("click", async () => {
-                    try {
-                        const busca = campoBusca.value.trim();
-                        await baixarArquivo(`usuarios/exportar?busca=${encodeURIComponent(busca)}&ordenarPor=${ordenarPor}&direcao=${direcao}`, "usuarios.csv");
-                    } catch (erro) {
-                        mostrarMensagem(erro.message, "red");
-                    }
-                });
-
+                
                 for (const usuario of json.dados) {
                     const linha = document.createElement("tr");
 
@@ -130,6 +122,7 @@
         }
 
         function atualizarSetas() {
+
             for (const cabecalho of document.querySelectorAll(".ordenavel")) {
                 const seta = cabecalho.querySelector(".seta");
 
@@ -265,7 +258,17 @@
             cabecalho.addEventListener("click", () => ordenar(cabecalho.dataset.campo));
         }
 
+        botaoExportar.addEventListener("click", async () => {
+            try {
+                const busca = campoBusca.value.trim();
+                await baixarArquivo(`usuarios/exportar?busca=${encodeURIComponent(busca)}&ordenarPor=${ordenarPor}&direcao=${direcao}`, "usuarios.csv");
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
+        });
+
         carregarUsuarios();
-    </script>
+
+        </script>
 </body>
 </html>
