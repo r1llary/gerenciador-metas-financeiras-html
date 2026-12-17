@@ -123,8 +123,11 @@
                     adicionarCelula(linha, meta.nome);
                     adicionarCelula(linha, formatarValor(meta.valorObjetivo));
                     adicionarCelula(linha, formatarValor(meta.valorEconomizado));
-                    adicionarCelula(linha, meta.concluida ? "Concluída ✔️" : `Em andamento (${meta.percentualProgresso}%)`);
+                    const situacao = adicionarCelula(linha, meta.concluida ? "Concluída ✔️" : `Em andamento (${meta.percentualProgresso}%)`);
 
+                    if (meta.concluida) {
+                        situacao.classList.add("situacao-concluida");
+                    }
                     const acoes = adicionarCelula(linha, "");
                     acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(meta), "editar"));
                     acoes.appendChild(criarBotao("Excluir", () => excluirMeta(meta.id), "excluir"));
