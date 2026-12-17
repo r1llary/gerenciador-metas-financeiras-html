@@ -34,10 +34,17 @@
     </form>
 
     <h2>Lista</h2>
+    <div class="filtro">
+        <label for="filtroUsuario">Usuário:</label>
+        <select id="filtroUsuario">
+            <option value="">Todos</option>
+        </select>
+    </div>
     <button type="button" id="botaoExportar" class="exportar">Baixar Excel</button>
     <table>
         <thead>
             <tr>
+                <th>Usuário</th>
                 <th class="ordenavel" data-campo="nome">Nome <span class="seta"></span></th>
                 <th class="ordenavel" data-campo="valorobjetivo">Valor objetivo <span class="seta"></span></th>
                 <th>Valor economizado</th>
@@ -69,6 +76,7 @@
         const botaoProxima = document.getElementById("botaoProxima");
         const infoPagina = document.getElementById("infoPagina");
         const botaoExportar = document.getElementById("botaoExportar");
+        const filtroUsuario = document.getElementById("filtroUsuario");
 
         let paginaAtual = 1;
         let ordenarPor = "nome";
@@ -83,6 +91,11 @@
                     opcao.value = usuario.id;
                     opcao.textContent = usuario.nome;
                     campoUsuario.appendChild(opcao);
+
+                    const opcaoFiltro = document.createElement("option");
+                    opcaoFiltro.value = usuario.id;
+                    opcaoFiltro.textContent = usuario.nome;
+                    filtroUsuario.appendChild(opcaoFiltro);
                 }
             } catch (erro) {
                 mostrarMensagem(erro.message, "red");
@@ -91,7 +104,8 @@
 
         async function carregarMetas() {
             try {
-                const json = await chamarApi(`metas?pagina=${paginaAtual}&ordenarPor=${ordenarPor}&direcao=${direcao}`);
+                const filtro = filtroUsuario.value ? `&usuarioId=${filtroUsuario.value}` : "";
+                const json = await chamarApi(`metas?pagina=${paginaAtual}&ordenarPor=${ordenarPor}&direcao=${direcao}${filtro}`);
 
                 if (json.dados.length === 0 && paginaAtual > 1) {
                     paginaAtual--;
@@ -105,6 +119,7 @@
                 for (const meta of json.dados) {
                     const linha = document.createElement("tr");
 
+                    adicionarCelula(linha, meta.nomeUsuario);
                     adicionarCelula(linha, meta.nome);
                     adicionarCelula(linha, formatarValor(meta.valorObjetivo));
                     adicionarCelula(linha, formatarValor(meta.valorEconomizado));
@@ -271,6 +286,12 @@
             } catch (erro) {
                 mostrarMensagem(erro.message, "red");
             }
+        });
+
+        filtroUsuario.addEventListener("change", () => {
+            mostrarMensagem("", "black");
+            paginaAtual = 1;
+            carregarMetas();
         });
 
         carregarUsuarios();
