@@ -282,7 +282,8 @@
 
         botaoExportar.addEventListener("click", async () => {
             try {
-                await baixarArquivo(`metas/exportar?ordenarPor=${ordenarPor}&direcao=${direcao}`, "metas.csv");
+                const filtro = filtroUsuario.value ? `&usuarioId=${filtroUsuario.value}` : "";
+                await baixarArquivo(`metas/exportar?ordenarPor=${ordenarPor}&direcao=${direcao}${filtro}`, "metas.csv");
             } catch (erro) {
                 mostrarMensagem(erro.message, "red");
             }
