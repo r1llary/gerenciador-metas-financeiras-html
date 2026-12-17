@@ -134,8 +134,20 @@
             const json = await chamarApi(`metas/${metaId}`);
             const meta = json.dados;
 
-            resumoMeta.textContent =
-                `Objetivo: ${formatarValor(meta.valorObjetivo)} | Economizado: ${formatarValor(meta.valorEconomizado)}`;
+            let texto = `Objetivo: ${formatarValor(meta.valorObjetivo)} | Economizado: ${formatarValor(meta.valorEconomizado)} | Progresso: ${meta.percentualProgresso}%`;
+
+            if (meta.concluida) {
+                texto += " | Meta concluída! 🎉";
+            }
+
+            resumoMeta.textContent = texto;
+
+            const opcaoDeposito = campoTipo.querySelector('option[value="0"]');
+            opcaoDeposito.disabled = meta.concluida;
+
+            if (meta.concluida) {
+                campoTipo.value = "1";
+            }
         }
 
         async function carregarTransacoes(metaId) {

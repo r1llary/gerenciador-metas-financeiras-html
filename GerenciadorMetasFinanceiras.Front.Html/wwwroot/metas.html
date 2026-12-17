@@ -41,6 +41,7 @@
                 <th class="ordenavel" data-campo="nome">Nome <span class="seta"></span></th>
                 <th class="ordenavel" data-campo="valorobjetivo">Valor objetivo <span class="seta"></span></th>
                 <th>Valor economizado</th>
+                <th>Situação</th>
                 <th>Ações</th>
             </tr>
         </thead>
@@ -107,6 +108,7 @@
                     adicionarCelula(linha, meta.nome);
                     adicionarCelula(linha, formatarValor(meta.valorObjetivo));
                     adicionarCelula(linha, formatarValor(meta.valorEconomizado));
+                    adicionarCelula(linha, meta.concluida ? "Concluída ✔️" : `Em andamento (${meta.percentualProgresso}%)`);
 
                     const acoes = adicionarCelula(linha, "");
                     acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(meta), "editar"));
