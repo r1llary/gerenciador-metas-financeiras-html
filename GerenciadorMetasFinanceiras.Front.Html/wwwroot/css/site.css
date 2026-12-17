@@ -42,11 +42,18 @@ body {
     #menu nav a.ativo {
         background-color: #1a5fa8;
         color: #fff;
-        }
+    }
+
+h1 {
+    font-size: 26px;
+    color: #1a5fa8;
+}
 
 h2 {
     font-size: 18px;
     margin-top: 25px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e5e5e5;
 }
 
 form div {
@@ -59,6 +66,12 @@ input, select {
     border-radius: 3px;
     min-width: 220px;
 }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: #1a5fa8;
+        box-shadow: 0 0 0 2px rgba(26, 95, 168, 0.15);
+    }
 
 table {
     width: 100%;
@@ -73,11 +86,16 @@ th, td {
 }
 
 th {
-    background-color: #f0f0f0;
+    background-color: #eef3f9;
+    color: #1a5fa8;
 }
 
 tbody tr:nth-child(even) {
     background-color: #fafafa;
+}
+
+tbody tr:hover {
+    background-color: #f2f6fb;
 }
 
 button {
@@ -98,6 +116,11 @@ button {
         background-color: #28a745;
     }
 
+    button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
 .editar {
     background-color: #007bff;
 }
@@ -108,6 +131,11 @@ button {
 
 .cancelar {
     background-color: #6c757d;
+}
+
+.exportar {
+    background-color: #1d6f42;
+    margin-bottom: 10px;
 }
 
 .filtro {
@@ -129,20 +157,18 @@ select:disabled {
     user-select: none;
 }
 
-
-#paginacao {
-    margin-top: 10px;
-}
-
-button:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-}
-
-.seta{
+.seta {
     display: inline-block;
     width: 12px;
-    }
+}
+
+#paginacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
 
 .campo-invalido {
     border-color: #dc3545;
@@ -159,7 +185,7 @@ button:disabled {
     color: #dc3545;
 }
 
-.exportar {
-    background-color: #1d6f42;
-    margin-bottom: 10px;
+.situacao-concluida {
+    color: #28a745;
+    font-weight: bold;
 }
