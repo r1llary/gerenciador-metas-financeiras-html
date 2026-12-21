@@ -72,7 +72,9 @@
             </div>
         </div>
     </main>
-    <script>
+    <script src="js/layout.js"></script>
+    <script src="js/api.js"></script>
+        <script>
         const formulario = document.getElementById("formulario");
         const campoId = document.getElementById("usuarioId");
         const campoNome = document.getElementById("nome");
@@ -106,7 +108,7 @@
                     mostrarMensagem("Nenhum usuário encontrado.", "black");
                 }
 
-                
+
                 for (const usuario of json.dados) {
                     const linha = document.createElement("tr");
 
@@ -285,6 +287,6 @@
 
         carregarUsuarios();
 
-        </script>
+    </script>
 </body>
 </html>
