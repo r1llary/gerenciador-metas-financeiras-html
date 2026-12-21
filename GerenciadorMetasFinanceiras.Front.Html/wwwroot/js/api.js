@@ -185,3 +185,24 @@ function criarBarraProgresso(percentual, concluida) {
     grupo.appendChild(rotulo);
     return grupo;
 }
+
+function confirmarExclusao(texto) {
+    return new Promise((resolver) => {
+        const modalElemento = document.getElementById("modalConfirmacao");
+        const botaoConfirmar = document.getElementById("botaoConfirmarExclusao");
+        const modal = bootstrap.Modal.getOrCreateInstance(modalElemento);
+        document.getElementById("modalConfirmacaoTexto").textContent = texto;
+        const aoConfirmar = () => {
+            resolver(true);
+            modal.hide();
+        };
+        const aoFechar = () => {
+            botaoConfirmar.removeEventListener("click", aoConfirmar);
+            modalElemento.removeEventListener("hidden.bs.modal", aoFechar);
+            resolver(false);
+        };
+        botaoConfirmar.addEventListener("click", aoConfirmar);
+        modalElemento.addEventListener("hidden.bs.modal", aoFechar);
+        modal.show();
+    });
+}
