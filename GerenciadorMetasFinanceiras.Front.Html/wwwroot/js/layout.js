@@ -8,27 +8,35 @@ function montarMenu() {
 
     const paginaAberta = location.pathname.split("/").pop() || "index.html";
     const menu = document.getElementById("menu");
+    menu.className = "navbar navbar-expand-md navbar-dark bg-primary mb-4";
 
-    const titulo = document.createElement("span");
-    titulo.className = "titulo-sistema";
-    titulo.textContent = "Gerenciador de Metas";
-    menu.appendChild(titulo);
+    const container = document.createElement("div");
+    container.className = "container";
 
-    const navegacao = document.createElement("nav");
+    const marca = document.createElement("a");
+    marca.className = "navbar-brand fw-bold";
+    marca.href = "index.html";
+    marca.textContent = "Gerenciador de Metas";
+    container.appendChild(marca);
+
+    const navegacao = document.createElement("div");
+    navegacao.className = "navbar-nav";
 
     for (const link of links) {
         const elemento = document.createElement("a");
         elemento.href = link.endereco;
         elemento.textContent = link.texto;
+        elemento.className = "nav-link";
 
         if (link.endereco === paginaAberta) {
-            elemento.classList.add("ativo");
+            elemento.classList.add("active");
+            elemento.setAttribute("arial-current", "page");
         }
 
         navegacao.appendChild(elemento);
     }
-
-    menu.appendChild(navegacao);
+    container.appendChild(navegacao)
+    menu.appendChild(container);
 }
 
 montarMenu();
