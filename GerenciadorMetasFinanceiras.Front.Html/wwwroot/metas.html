@@ -144,6 +144,16 @@
                 const tabela = document.getElementById("tabelaMetas");
                 tabela.innerHTML = "";
 
+                if (json.dados.length === 0) {
+                    const linhaVazia = document.createElement("tr");
+                    const celula = document.createElement("td");
+                    celula.colSpan = 6;
+                    celula.className = "text-center text-muted py-4";
+                    celula.textContent = "Nenhuma meta encontrada.";
+                    linhaVazia.appendChild(celula);
+                    tabela.appendChild(linhaVazia);
+                }
+
                 for (const meta of json.dados) {
                     const linha = document.createElement("tr");
 
