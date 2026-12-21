@@ -170,6 +170,16 @@
             const tabela = document.getElementById("tabelaTransacoes");
             tabela.innerHTML = "";
 
+            if (json.dados.length === 0) {
+                const linhaVazia = document.createElement("tr");
+                const celula = document.createElement("td");
+                celula.colSpan = 4;
+                celula.className = "text-center text-muted py-4";
+                celula.textContent = "Nenhuma transação registrada nesta meta.";
+                linhaVazia.appendChild(celula);
+                tabela.appendChild(linhaVazia);
+            }
+
             for (const transacao of json.dados) {
                 const linha = document.createElement("tr");
 
