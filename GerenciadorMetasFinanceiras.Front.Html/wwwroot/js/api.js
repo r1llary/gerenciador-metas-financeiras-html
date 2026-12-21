@@ -42,7 +42,13 @@ function lerMensagemErro(json) {
 function mostrarMensagem(texto, cor) {
     const elemento = document.getElementById("mensagem");
     elemento.textContent = texto;
-    elemento.style.color = cor;
+
+    if (texto === "") {
+        elemento.className = "";
+        return;
+    }
+    const tipo = cor === "green" ? "success" : cor === "red" ? "danger" : "info";
+    elemento.className = `alert alert-${tipo}`;
 }
 
 function adicionarCelula(linha, texto) {
