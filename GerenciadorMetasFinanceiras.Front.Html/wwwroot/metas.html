@@ -136,7 +136,8 @@
                     adicionarCelula(linha, meta.nome);
                     adicionarCelula(linha, formatarValor(meta.valorObjetivo));
                     adicionarCelula(linha, formatarValor(meta.valorEconomizado));
-                    const situacao = adicionarCelula(linha, meta.concluida ? "Concluída ✔️" : `Em andamento (${meta.percentualProgresso}%)`);
+                    const situacao = adicionarCelula(linha, "");
+                    situacao.appendChild(criarBarraProgresso(meta.percentualProgresso, meta.concluida));
 
                     if (meta.concluida) {
                         situacao.classList.add("situacao-concluida");

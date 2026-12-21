@@ -149,3 +149,23 @@ async function baixarArquivo(caminho, nomeArquivo) {
 
     URL.revokeObjectURL(endereco);
 }
+function criarBarraProgresso(percentual, concluida) {
+    const grupo = document.createElement("div");
+    grupo.className = "d-flex align-items-center gap-2";
+    const containerBarra = document.createElement("div");
+    containerBarra.className = "progress flex-grow-1 barra-progresso";
+    const barra = document.createElement("div");
+    barra.className = concluida ? "progress-bar bg-success" : "progress-bar";
+    barra.style.width = `${percentual}%`;
+    barra.setAttribute("role", "progressbar");
+    barra.setAttribute("aria-valuenow", percentual);
+    barra.setAttribute("aria-valuemin", "0");
+    barra.setAttribute("aria-valuemax", "100");
+    containerBarra.appendChild(barra);
+    const rotulo = document.createElement("small");
+    rotulo.className = "text-nowrap";
+    rotulo.textContent = concluida ? "Concluída" : `${percentual}%`;
+    grupo.appendChild(containerBarra);
+    grupo.appendChild(rotulo);
+    return grupo;
+}
