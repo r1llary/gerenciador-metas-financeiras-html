@@ -135,7 +135,7 @@
 
                     const acoes = adicionarCelula(linha, "");
                     acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(usuario), "btn btn-sm btn-outline-primary me-1"));
-                    acoes.appendChild(criarBotao("Excluir", () => excluirUsuario(usuario.id), "btn btn-sm btn-outline-danger"));
+                    acoes.appendChild(criarBotao("Excluir", () => excluirUsuario(usuario.id, usuario.nome), "btn btn-sm btn-outline-danger"));
 
                     tabela.appendChild(linha);
                 }
@@ -197,8 +197,10 @@
             limparCamposObrigatorios(formulario);
         }
 
-        async function excluirUsuario(id) {
-            if (!confirm("Deseja excluir este usuário?")) {
+        async function excluirUsuario(id, nome) {
+            const confirmado = await confirmarExclusao(`Deseja excluir o usuário ${nome}?`);
+
+            if (!confirmado) {
                 return;
             }
 

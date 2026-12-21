@@ -159,7 +159,7 @@
                     }
                     const acoes = adicionarCelula(linha, "");
                     acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(meta), "btn btn-sm btn-outline-primary me-1"));
-                    acoes.appendChild(criarBotao("Excluir", () => excluirMeta(meta.id), "btn btn-sm btn-outline-danger"));
+                    acoes.appendChild(criarBotao("Excluir", () => excluirMeta(meta.id, meta.nome), "btn btn-sm btn-outline-danger"));
 
                     tabela.appendChild(linha);
                 }
@@ -223,8 +223,9 @@
             limparCamposObrigatorios(formulario);
         }
 
-        async function excluirMeta(id) {
-            if (!confirm("Deseja excluir esta meta?")) {
+        async function excluirMeta(id, nome) {
+            const confirmado = await confirmarExclusao(`Deseja excluir a meta ${nome}?`);
+            if (!confirmado) {
                 return;
             }
 
