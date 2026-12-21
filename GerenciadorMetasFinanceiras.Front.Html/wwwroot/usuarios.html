@@ -121,7 +121,13 @@
                 const tabela = document.getElementById("tabelaUsuarios");
                 tabela.innerHTML = "";
                 if (json.dados.length === 0) {
-                    mostrarMensagem("Nenhum usuário encontrado.", "black");
+                    const linhaVazia = document.createElement("tr");
+                    const celula = document.createElement("td");
+                    celula.colSpan = 5;
+                    celula.className = "text-center text-muted py-4";
+                    celula.textContent = "Nenhum Usuário encontrado.";
+                    linhaVazia.appendChild(celula);
+                    tabela.appendChild(linhaVazia);
                 }
 
 
