@@ -40,15 +40,31 @@ function lerMensagemErro(json) {
 }
 
 function mostrarMensagem(texto, cor) {
-    const elemento = document.getElementById("mensagem");
-    elemento.textContent = texto;
-
     if (texto === "") {
-        elemento.className = "";
         return;
     }
+    let container = document.getElementById("containerToasts");
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "containerToasts";
+        container.className = "toast-container position-fixed top-0 end-0 p-3";
+        document.body.appendChild(container);
+    }
     const tipo = cor === "green" ? "success" : cor === "red" ? "danger" : "info";
-    elemento.className = `alert alert-${tipo}`;
+    const toast = document.createElement("div");
+    toast.className = `toast align-items-center text-bg-${tipo} border-0`;
+    toast.setAttribute("role", "alert");
+    toast.setAttribute("aria-live", "assertive");
+    const corpo = document.createElement("div");
+    corpo.className = "d-flex";
+    const conteudo = document.createElement("div");
+    conteudo.className = "toast-body";
+    conteudo.textContent = texto;
+    corpo.appendChild(conteudo);
+    toast.appendChild(corpo);
+    container.appendChild(toast);
+    toast.addEventListener("hidden.bs.toast", () => toast.remove());
+    new bootstrap.Toast(toast, { delay: 4000 }).show();
 }
 
 function adicionarCelula(linha, texto) {
