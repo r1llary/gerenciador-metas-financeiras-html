@@ -116,8 +116,8 @@
                     adicionarCelula(linha, formatarData(usuario.dataCriacao));
 
                     const acoes = adicionarCelula(linha, "");
-                    acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(usuario), "editar"));
-                    acoes.appendChild(criarBotao("Excluir", () => excluirUsuario(usuario.id), "excluir"));
+                    acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(usuario), "btn btn-sm btn-outline-primary me-1"));
+                    acoes.appendChild(criarBotao("Excluir", () => excluirUsuario(usuario.id), "btn btn-sm btn-outline-danger"));
 
                     tabela.appendChild(linha);
                 }

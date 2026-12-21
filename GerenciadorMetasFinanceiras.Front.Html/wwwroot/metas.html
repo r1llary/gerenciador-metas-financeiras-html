@@ -142,8 +142,8 @@
                         situacao.classList.add("situacao-concluida");
                     }
                     const acoes = adicionarCelula(linha, "");
-                    acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(meta), "editar"));
-                    acoes.appendChild(criarBotao("Excluir", () => excluirMeta(meta.id), "excluir"));
+                    acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(meta), "btn btn-sm btn-outline-primary me-1"));
+                    acoes.appendChild(criarBotao("Excluir", () => excluirMeta(meta.id), "btn btn-sm btn-outline-danger"));
 
                     tabela.appendChild(linha);
                 }
