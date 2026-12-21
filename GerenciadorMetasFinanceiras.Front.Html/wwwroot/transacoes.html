@@ -80,6 +80,7 @@
             </div>
         </div>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/layout.js"></script>
     <script src="js/api.js"></script>
     <script>
@@ -298,10 +299,10 @@
 
         botaoExportar.addEventListener("click", async () => {
             try {
-            await baixarArquivo(`metas/${campoMeta.value}/transacoes/exportar?ordenarPor=${ordenarPor}&direcao=${direcao}`, "transacoes.csv");
-        } catch (erro) {
-            mostrarMensagem(erro.message, "red");
-        }
+                await baixarArquivo(`metas/${campoMeta.value}/transacoes/exportar?ordenarPor=${ordenarPor}&direcao=${direcao}`, "transacoes.csv");
+            } catch (erro) {
+                mostrarMensagem(erro.message, "red");
+            }
         });
         carregarUsuarios();
     </script>
