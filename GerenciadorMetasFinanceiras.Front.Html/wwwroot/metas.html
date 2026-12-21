@@ -3,64 +3,77 @@
 <head>
     <meta charset="utf-8" />
     <title>Metas - Gerenciador de Metas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
     <header id="menu"></header>
 
-    <h1>Metas financeiras</h1>
-
-    <p id="mensagem"></p>
-
-    <h2 id="tituloFormulario">Nova meta</h2>
-    <form id="formulario">
-        <input type="hidden" id="metaId" />
-        <div id="grupoUsuario">
-            <label for="usuarioId">Usuário <span class="obrigatorio">*</span></label><br />
-            <select id="usuarioId">
-                <option value="">-- Selecione --</option>
-            </select>
+    <main class="container pb-5">
+        <h1 class="h3 text-primary mb-3">Metas financeiras</h1>
+        <p id="mensagem"></p>
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h2 id="tituloFormulario" class="h5 mb-3">Nova meta</h2>
+                <form id="formulario" class="row g-3">
+                    <input type="hidden" id="metaId" />
+                    <div id="grupoUsuario" class="col-md-4">
+                        <label for="usuarioId" class="form-label">Usuário <span class="obrigatorio">*</span></label>
+                        <select id="usuarioId" class="form-select">
+                            <option value="">-- Selecione --</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="nome" class="form-label">Nome <span class="obrigatorio">*</span></label>
+                        <input id="nome" class="form-control" placeholder="Ex.: Viagem de Férias" />
+                    </div>
+                    <div class="col-md-4">
+                        <label for="valorObjetivo" class="form-label">Valor objetivo <span class="obrigatorio">*</span></label>
+                        <input id="valorObjetivo" class="form-control" type="number" step="0.01" placeholder="Ex.: 5000,00" />
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Salvar</button>
+                        <button type="button" id="botaoCancelar" class="btn btn-secondary" style="display: none;">Cancelar edição</button>
+                    </div>
+                </form>
+            </div>
         </div>
-        <div>
-            <label for="nome">Nome <span class="obrigatorio">*</span></label><br />
-            <input id="nome" placeholder="Ex.: Viagem de Férias" />
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="row g-2 align-items-end mb-3">
+                    <div class="col-md-4">
+                        <label for="filtroUsuario" class="form-label">Filtrar por usuário</label>
+                        <select id="filtroUsuario" class="form-select">
+                            <option value="">Todos</option>
+                        </select>
+                    </div>
+                    <div class="col-md-8 text-md-end">
+                        <button type="button" id="botaoExportar" class="btn btn-outline-success">Baixar Excel</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Usuário</th>
+                                <th class="ordenavel" data-campo="nome">Nome <span class="seta"></span></th>
+                                <th class="ordenavel" data-campo="valorobjetivo">Valor objetivo <span class="seta"></span></th>
+                                <th>Valor economizado</th>
+                                <th>Situação</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelaMetas"></tbody>
+                    </table>
+                </div>
+                <div id="paginacao" class="d-flex justify-content-center align-items-center gap-3 mt-3">
+                    <button type="button" id="botaoAnterior" class="btn btn-outline-secondary btn-sm">Anterior</button>
+                    <span id="infoPagina" class="small text-muted"></span>
+                    <button type="button" id="botaoProxima" class="btn btn-outline-secondary btn-sm">Próxima</button>
+                </div>
+            </div>
         </div>
-        <div>
-            <label for="valorObjetivo">Valor objetivo <span class="obrigatorio">*</span></label><br />
-            <input id="valorObjetivo" type="number" step="0.01" placeholder="Ex.: 5000,00" />
-        </div>
-        <button type="submit">Salvar</button>
-        <button type="button" id="botaoCancelar" class="cancelar" style="display: none;">Cancelar edição</button>
-    </form>
-
-    <h2>Lista</h2>
-    <div class="filtro">
-        <label for="filtroUsuario">Usuário:</label>
-        <select id="filtroUsuario">
-            <option value="">Todos</option>
-        </select>
-    </div>
-    <button type="button" id="botaoExportar" class="exportar">Baixar Excel</button>
-    <table>
-        <thead>
-            <tr>
-                <th>Usuário</th>
-                <th class="ordenavel" data-campo="nome">Nome <span class="seta"></span></th>
-                <th class="ordenavel" data-campo="valorobjetivo">Valor objetivo <span class="seta"></span></th>
-                <th>Valor economizado</th>
-                <th>Situação</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody id="tabelaMetas"></tbody>
-    </table>
-
-    <div id="paginacao">
-        <button type="button" id="botaoAnterior">Anterior</button>
-        <span id="infoPagina"></span>
-        <button type="button" id="botaoProxima">Próxima</button>
-    </div>
-
+    </main>
     <script src="js/layout.js"></script>
     <script src="js/api.js"></script>
     <script>
@@ -129,8 +142,8 @@
                         situacao.classList.add("situacao-concluida");
                     }
                     const acoes = adicionarCelula(linha, "");
-                    acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(meta), "editar"));
-                    acoes.appendChild(criarBotao("Excluir", () => excluirMeta(meta.id), "excluir"));
+                    acoes.appendChild(criarBotao("Editar", () => iniciarEdicao(meta), "btn btn-sm btn-outline-primary me-1"));
+                    acoes.appendChild(criarBotao("Excluir", () => excluirMeta(meta.id), "btn btn-sm btn-outline-danger"));
 
                     tabela.appendChild(linha);
                 }

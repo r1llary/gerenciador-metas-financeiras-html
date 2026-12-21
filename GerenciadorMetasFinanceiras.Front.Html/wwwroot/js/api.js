@@ -42,7 +42,13 @@ function lerMensagemErro(json) {
 function mostrarMensagem(texto, cor) {
     const elemento = document.getElementById("mensagem");
     elemento.textContent = texto;
-    elemento.style.color = cor;
+
+    if (texto === "") {
+        elemento.className = "";
+        return;
+    }
+    const tipo = cor === "green" ? "success" : cor === "red" ? "danger" : "info";
+    elemento.className = `alert alert-${tipo}`;
 }
 
 function adicionarCelula(linha, texto) {
@@ -81,25 +87,25 @@ function formatarData(valor) {
 }
 
 function marcarCampoObrigatorio(campo) {
-    campo.classList.add("campo-invalido");
+    campo.classList.add("is-invalid");
 
-    const aviso = document.createElement("small");
-    aviso.className = "aviso-campo";
+    const aviso = document.createElement("div");
+    aviso.className = "invalid-feedback";
     aviso.textContent = "Campo obrigatório.";
     campo.after(aviso);
 }
 
 function desmarcarCampo(campo) {
-    campo.classList.remove("campo-invalido");
+    campo.classList.remove("is-invalid");
 
     const proximo = campo.nextElementSibling;
-    if (proximo && proximo.classList.contains("aviso-campo")) {
+    if (proximo && proximo.classList.contains("invalid-feedback")) {
         proximo.remove();
     }
 }
 
 function limparCamposObrigatorios(formulario) {
-    for (const campo of formulario.querySelectorAll(".campo-invalido")) {
+    for (const campo of formulario.querySelectorAll(".is-invalid")) {
         desmarcarCampo(campo);
     }
 }
