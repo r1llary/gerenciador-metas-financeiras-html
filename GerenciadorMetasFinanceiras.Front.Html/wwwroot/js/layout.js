@@ -26,10 +26,11 @@ function montarMenu() {
         const elemento = document.createElement("a");
         elemento.href = link.endereco;
         elemento.textContent = link.texto;
-        elemento.className = "nav-link";
+        elemento.className = "nav-link text-white";
 
         if (link.endereco === paginaAberta) {
             elemento.classList.add("active");
+            elemento.classList.add("fw-semibold", "border-bottom", "border-2", "border-white");
             elemento.setAttribute("arial-current", "page");
         }
 
