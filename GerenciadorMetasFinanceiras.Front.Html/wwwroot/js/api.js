@@ -74,11 +74,17 @@ function adicionarCelula(linha, texto) {
     return celula;
 }
 
-function criarBotao(texto, acao, classe = "") {
+function criarBotao(texto, acao, classe = "", icone = "") {
     const botao = document.createElement("button");
     botao.type = "button";
-    botao.textContent = texto;
     botao.className = classe;
+
+    if (icone !== "") {
+        const elementoIcone = document.createElement("i");
+        elementoIcone.className = `bi ${icone} me-1`;
+        botao.appendChild(elementoIcone);
+    }
+    botao.appendChild(document.createTextNode(texto));
     botao.addEventListener("click", acao);
     return botao;
 }
