@@ -97,6 +97,7 @@
         const campoNome = document.getElementById("nome");
         const campoEmail = document.getElementById("email");
         const titulo = document.getElementById("tituloFormulario");
+        const avisoEdicao = document.getElementById("avisoEdicao");
         const botaoCancelar = document.getElementById("botaoCancelar");
         const campoBusca = document.getElementById("campoBusca");
         const botaoAnterior = document.getElementById("botaoAnterior");
@@ -192,6 +193,8 @@
             campoNome.value = usuario.nome;
             campoEmail.value = usuario.email;
             titulo.textContent = "Editar usuário";
+            avisoEdicao.textContent = `Editando o usuário ${usuario.nome}. Salve ou cancele para sair da edição.`;
+            avisoEdicao.classList.remove("d-none");
             botaoCancelar.style.display = "inline";
         }
 
@@ -200,6 +203,8 @@
             campoNome.value = "";
             campoEmail.value = "";
             titulo.textContent = "Novo usuário";
+            avisoEdicao.textContent = "";
+            avisoEdicao.classList.add("d-none");
             botaoCancelar.style.display = "none";
             limparCamposObrigatorios(formulario);
         }
