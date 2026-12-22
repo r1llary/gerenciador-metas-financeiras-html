@@ -114,6 +114,7 @@
         let paginaAtual = 1;
         let ordenarPor = "nome";
         let direcao = "asc";
+        let valorEconomizadoAtual = 0;
 
         async function carregarUsuarios() {
             try {
@@ -222,6 +223,7 @@
             campoId.value = meta.id;
             campoNome.value = meta.nome;
             campoValor.value = meta.valorObjetivo;
+            valorEconomizadoAtual = meta.valorEconomizado;
             grupoUsuario.style.display = "none";
             titulo.textContent = "Editar meta";
             avisoEdicao.textContent = `Editando a meta ${meta.nome}. Salve ou cancele para sair da edição.`;
@@ -286,6 +288,11 @@
 
             if (erroValidacao !== "") {
                 mostrarMensagem(erroValidacao, "red");
+                return;
+            }
+
+            if (!ehCadastro && Number(campoValor.value) < valorEconomizadoAtual) {
+                mostrarMensagem(`O valor objetivo não pode ser menor que o valor já economizado (${formatarValor(valorEconomizadoAtual)})`, "red");
                 return;
             }
 
