@@ -103,6 +103,7 @@
         const grupoUsuario = document.getElementById("grupoUsuario");
         const titulo = document.getElementById("tituloFormulario");
         const avisoEdicao = document.getElementId("avisoEdicao");
+        const dicaValor = document.getElementById("dicaValorObjetivo");
         const botaoCancelar = document.getElementById("botaoCancelar");
         const botaoAnterior = document.getElementById("botaoAnterior");
         const botaoProxima = document.getElementById("botaoProxima");
@@ -225,6 +226,7 @@
             titulo.textContent = "Editar meta";
             avisoEdicao.textContent = `Editando a meta ${meta.nome}. Salve ou cancelepara sair da edição.`;
             avisoEdicao.classList.remove("d-none");
+            dicaValor.textContent = `Valor mínimo permitido: ${formatarValor(meta.valorEconomizado)} (já economizado).`;
             botaoCancelar.style.display = "inline";
         }
 
@@ -237,6 +239,7 @@
             titulo.textContent = "Nova meta";
             avisoEdicao.textContent = "";
             avisoEdicao.classList.add("d-none");
+            dicaValor.textContent = "";
             botaoCancelar.style.display = "none";
             limparCamposObrigatorios(formulario);
         }
