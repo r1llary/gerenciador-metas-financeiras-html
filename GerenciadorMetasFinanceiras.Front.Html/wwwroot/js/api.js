@@ -40,15 +40,31 @@ function lerMensagemErro(json) {
 }
 
 function mostrarMensagem(texto, cor) {
-    const elemento = document.getElementById("mensagem");
-    elemento.textContent = texto;
-
     if (texto === "") {
-        elemento.className = "";
         return;
     }
+    let container = document.getElementById("containerToasts");
+    if (!container) {
+        container = document.createElement("div");
+        container.id = "containerToasts";
+        container.className = "toast-container position-fixed top-0 end-0 p-3";
+        document.body.appendChild(container);
+    }
     const tipo = cor === "green" ? "success" : cor === "red" ? "danger" : "info";
-    elemento.className = `alert alert-${tipo}`;
+    const toast = document.createElement("div");
+    toast.className = `toast align-items-center text-bg-${tipo} border-0`;
+    toast.setAttribute("role", "alert");
+    toast.setAttribute("aria-live", "assertive");
+    const corpo = document.createElement("div");
+    corpo.className = "d-flex";
+    const conteudo = document.createElement("div");
+    conteudo.className = "toast-body";
+    conteudo.textContent = texto;
+    corpo.appendChild(conteudo);
+    toast.appendChild(corpo);
+    container.appendChild(toast);
+    toast.addEventListener("hidden.bs.toast", () => toast.remove());
+    new bootstrap.Toast(toast, { delay: 4000 }).show();
 }
 
 function adicionarCelula(linha, texto) {
@@ -58,11 +74,17 @@ function adicionarCelula(linha, texto) {
     return celula;
 }
 
-function criarBotao(texto, acao, classe = "") {
+function criarBotao(texto, acao, classe = "", icone = "") {
     const botao = document.createElement("button");
     botao.type = "button";
-    botao.textContent = texto;
     botao.className = classe;
+
+    if (icone !== "") {
+        const elementoIcone = document.createElement("i");
+        elementoIcone.className = `bi ${icone} me-1`;
+        botao.appendChild(elementoIcone);
+    }
+    botao.appendChild(document.createTextNode(texto));
     botao.addEventListener("click", acao);
     return botao;
 }
@@ -148,4 +170,45 @@ async function baixarArquivo(caminho, nomeArquivo) {
     link.click();
 
     URL.revokeObjectURL(endereco);
+}
+function criarBarraProgresso(percentual, concluida) {
+    const grupo = document.createElement("div");
+    grupo.className = "d-flex align-items-center gap-2";
+    const containerBarra = document.createElement("div");
+    containerBarra.className = "progress flex-grow-1 barra-progresso";
+    const barra = document.createElement("div");
+    barra.className = concluida ? "progress-bar bg-success" : "progress-bar";
+    barra.style.width = `${percentual}%`;
+    barra.setAttribute("role", "progressbar");
+    barra.setAttribute("aria-valuenow", percentual);
+    barra.setAttribute("aria-valuemin", "0");
+    barra.setAttribute("aria-valuemax", "100");
+    containerBarra.appendChild(barra);
+    const rotulo = document.createElement("small");
+    rotulo.className = "text-nowrap";
+    rotulo.textContent = concluida ? "Concluída" : `${percentual}%`;
+    grupo.appendChild(containerBarra);
+    grupo.appendChild(rotulo);
+    return grupo;
+}
+
+function confirmarExclusao(texto) {
+    return new Promise((resolver) => {
+        const modalElemento = document.getElementById("modalConfirmacao");
+        const botaoConfirmar = document.getElementById("botaoConfirmarExclusao");
+        const modal = bootstrap.Modal.getOrCreateInstance(modalElemento);
+        document.getElementById("modalConfirmacaoTexto").textContent = texto;
+        const aoConfirmar = () => {
+            resolver(true);
+            modal.hide();
+        };
+        const aoFechar = () => {
+            botaoConfirmar.removeEventListener("click", aoConfirmar);
+            modalElemento.removeEventListener("hidden.bs.modal", aoFechar);
+            resolver(false);
+        };
+        botaoConfirmar.addEventListener("click", aoConfirmar);
+        modalElemento.addEventListener("hidden.bs.modal", aoFechar);
+        modal.show();
+    });
 }

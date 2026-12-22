@@ -16,3 +16,8 @@
     color: #198754;
     font-weight: bold;
 }
+
+.barra-progresso{
+    height: 10px;
+    min-width: 120px;
+}
