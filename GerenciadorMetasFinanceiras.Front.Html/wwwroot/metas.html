@@ -15,7 +15,7 @@
         <div class="card shadow-sm mb-4">
             <div class="card-body">
                 <h2 id="tituloFormulario" class="h5 mb-3">Nova meta</h2>
-                <div id="avisoEdicao".class="alert alert-warning py-2 d-none" role="status"></div>
+                <div id="avisoEdicao" class="alert alert-warning py-2 d-none" role="status"></div>
                 <form id="formulario" class="row g-3">
                     <input type="hidden" id="metaId" />
                     <div id="grupoUsuario" class="col-md-4">
@@ -31,7 +31,7 @@
                     <div class="col-md-4">
                         <label for="valorObjetivo" class="form-label">Valor objetivo <span class="obrigatorio">*</span></label>
                         <input id="valorObjetivo" class="form-control" type="number" step="0.01" placeholder="Ex.: 5000,00" />
-                        <<div id="dicaValorObjetivo" class="form-text></div>
+                        <div id="dicaValorObjetivo" class="form-text"></div>
                     </div>
                     <div class="col-12 d-flex gap-2">
                         <button type="submit" class="btn btn-success">Salvar</button>
@@ -102,7 +102,7 @@
         const campoValor = document.getElementById("valorObjetivo");
         const grupoUsuario = document.getElementById("grupoUsuario");
         const titulo = document.getElementById("tituloFormulario");
-        const avisoEdicao = document.getElementId("avisoEdicao");
+        const avisoEdicao = document.getElementById("avisoEdicao");
         const dicaValor = document.getElementById("dicaValorObjetivo");
         const botaoCancelar = document.getElementById("botaoCancelar");
         const botaoAnterior = document.getElementById("botaoAnterior");
@@ -224,7 +224,7 @@
             campoValor.value = meta.valorObjetivo;
             grupoUsuario.style.display = "none";
             titulo.textContent = "Editar meta";
-            avisoEdicao.textContent = `Editando a meta ${meta.nome}. Salve ou cancelepara sair da edição.`;
+            avisoEdicao.textContent = `Editando a meta ${meta.nome}. Salve ou cancele para sair da edição.`;
             avisoEdicao.classList.remove("d-none");
             dicaValor.textContent = `Valor mínimo permitido: ${formatarValor(meta.valorEconomizado)} (já economizado).`;
             botaoCancelar.style.display = "inline";
