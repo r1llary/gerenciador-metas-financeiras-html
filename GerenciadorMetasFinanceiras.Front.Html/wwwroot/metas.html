@@ -291,6 +291,11 @@
                 return;
             }
 
+            if (!ehCadastro && Number(campoValor.value) < valorEconomizadoAtual) {
+                mostrarMensagem(`O valor objetivo não pode ser menor que o valor já economizado (${formatarValor(valorEconomizadoAtual)})`, "red");
+                return;
+            }
+
             try {
                 if (ehCadastro) {
                     const dados = {
