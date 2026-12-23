@@ -120,6 +120,28 @@
         const infoPagina = document.getElementById("infoPagina");
         const botaoExportar = document.getElementById("botaoExportar");
 
+        const filtroTipo = document.getElementById("filtroTipo");
+        const filtroDataIncio = document.getElementById("filtroDataIncio");
+        const filtroDataFim = document.getElementById("filtroDataFim");
+        const botaoFiltrar = document.getElementById("botaoFiltrar");
+        const botaoLimparFiltro = document.getElementById("botaoLimparFiltro");
+
+        function montarFiltros() {
+            let filtros = "";
+
+            if (filtroTipo.value !== "") {
+                filtros += `&tipo=${filtroTipo.value}`;
+            }
+            if (filtroDataIncio.value) {
+                filtros += `&dataInicio=${filtroDataInicio.value}`;
+            }
+            if (filtroDataFim.value) {
+                filtros += `&dataInicio=${filtroDataFim.value}`;
+            }
+
+            return filtros;
+        }
+
         let paginaAtual = 1;
         let ordenarPor = "data";
         let direcao = "desc";
