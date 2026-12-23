@@ -360,6 +360,20 @@
                 mostrarMensagem(erro.message, "red");
             }
         });
+
+        botaoFiltrar.addEventListener("click", () => {
+            paginaAtual = 1;
+            carregarTransacoes(campoMeta.value);
+        });
+
+        botaoLimparFiltro.addEventListener("click", () => {
+            filtroTipo.value = "";
+            filtroDataInicio.value = "";
+            filtroDataFim.value = "";
+            paginaAtual = 1;
+            carregarTransacoes(campoMeta.value);
+        });
+
         carregarUsuarios();
     </script>
 </body>
