@@ -213,7 +213,7 @@
         }
 
         async function carregarTransacoes(metaId) {
-            const json = await chamarApi(`metas/${metaId}/transacoes?pagina=${paginaAtual}&ordenarPor=${ordenarPor}&direcao=${direcao}`);
+            const json = await chamarApi(`metas/${metaId}/transacoes?pagina=${paginaAtual}&ordenarPor=${ordenarPor}&direcao=${direcao}${montarFiltros()}`);
             const tabela = document.getElementById("tabelaTransacoes");
             tabela.innerHTML = "";
 
@@ -355,7 +355,7 @@
 
         botaoExportar.addEventListener("click", async () => {
             try {
-                await baixarArquivo(`metas/${campoMeta.value}/transacoes/exportar?ordenarPor=${ordenarPor}&direcao=${direcao}`, "transacoes.csv");
+                await baixarArquivo(`metas/${campoMeta.value}/transacoes/exportar?ordenarPor=${ordenarPor}&direcao=${direcao}${montarFiltros()}`, "transacoes.csv");
             } catch (erro) {
                 mostrarMensagem(erro.message, "red");
             }
